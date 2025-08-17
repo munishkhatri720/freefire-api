@@ -1,0 +1,1 @@
+protoc -I protos --python_betterproto_out=generated protos\*.proto  

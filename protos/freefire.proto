@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package freefire;
+
+// Ban reasons (numeric values taken from the generated descriptor)
+enum BanReason {
+  BAN_REASON_UNKNOWN = 0;
+  BAN_REASON_IN_GAME_AUTO = 1;
+  BAN_REASON_REFUND = 2;
+  BAN_REASON_OTHERS = 3;
+  BAN_REASON_SKINMOD = 4;
+  // large custom code present in the descriptor (0x07f6 == 2038)
+  BAN_REASON_IN_GAME_AUTO_NEW = 2038;
+}
+
+message LoginReq {
+  // Field numbers preserved from descriptor
+  string open_id = 22;
+  string open_id_type = 23;
+  string login_token = 29;
+  string orign_platform_type = 99;
+}
+
+message BlacklistInfoRes {
+  BanReason ban_reason = 1;
+  uint32 expire_duration = 2;
+  uint32 ban_time = 3;
+}
+
+message LoginQueueInfo {
+  bool allow = 1;
+  uint32 queue_position = 2;
+  uint32 need_wait_secs = 3;
+  bool queue_is_full = 4;
+}
+
+message LoginRes {
+  uint64 account_id = 1;
+  string block_region = 2;
+  string noti_region = 3;
+  string ip_region = 4;
+  string agora_environment = 5;
+  string new_active_region = 6;
+  repeated string recommend_regions = 7;
+  string token = 8;
+  uint32 ttl = 9;
+  string server_url = 10;
+  uint32 emulator_score = 11;
+  BlacklistInfoRes blacklist = 12;
+  LoginQueueInfo queue_info = 13;
+  string tp_url = 14;
+  uint32 app_server_id = 15;
+  string ano_url = 16;
+  string ip_city = 17;
+  string ip_subdivision = 18;
+}

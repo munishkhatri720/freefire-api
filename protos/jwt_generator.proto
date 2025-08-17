@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package freefire;
+
+
+enum ConnectionType {
+  CONNECTION_UNKNOWN = 0;
+  CONNECTION_WIFI = 1;
+  CONNECTION_MOBILE = 2;
+  CONNECTION_ETHERNET = 3;
+  CONNECTION_BLUETOOTH = 4;
+}
+
+message SearchWorkshopCode {
+  string a = 1;
+  int32 b = 2;
+}
+
+message GetPlayerPersonalShow {
+  int64 a = 1;
+  int32 b = 2;
+}
+
+message JwtGenerator {
+  // Basic timing & app identity
+  string timestamp = 1;         // e.g. "2024-12-05 18:15:32"
+  string game_name = 2;         // e.g. "free fire"
+  int32  game_version = 3;      // e.g. 1
+  string version_code = 4;      // e.g. "1.108.3"
+
+  // OS / device details
+  string os_info = 10;          // e.g. "Android OS 9 / API-28 ..."
+  string device_type = 11;      // e.g. "Handheld"
+  string device_form_factor = 12; // e.g. "Handheld"
+  string device_model = 13;     // e.g. "Asus ASUS_I005DA"
+  string os_architecture = 14;  // e.g. "32"
+  string build_number = 15;     // e.g. "2019117877"
+
+  // Network & locale
+  string network_provider = 20; // e.g. "Verizon Wireless"
+  ConnectionType connection_type = 21; // e.g. CONNECTION_WIFI
+  string ip_address = 22;       // e.g. "172.190.111.97"
+  string language = 23;         // e.g. "en"
+  string marketplace = 24;      // e.g. "3rd_party"
+
+  // Display & GPU
+  int32  screen_width = 30;     // e.g. 1280
+  int32  screen_height = 31;    // e.g. 960
+  int32  dpi = 32;              // numeric DPI (example used "240")
+  string graphics_backend = 33; // e.g. "OpenGLES2"
+  int32  max_texture_units = 34;// e.g. 16383
+  int32  rendering_api = 35;    // e.g. 4
+  int32  frame_buffer_size = 36;
+
+  // CPU / RAM / GPU info
+  string cpu_info = 40;         // e.g. "ARMv7 VFPv3 NEON VMH | 2400 | 4"
+  int64  total_ram_mb = 41;     // e.g. 5951
+  string gpu_name = 42;         // e.g. "Adreno (TM) 640"
+  string gpu_version = 43;      // e.g. "OpenGL ES 3.0"
+
+  // Identity / auth
+  string user_id = 50;          // e.g. "Google|uuid"
+  string open_id = 51;
+  string access_token = 52;
+  int32  platform_type = 53;    // numeric platform id from your system
+
+  // App / package
+  string library_path = 60;     // e.g. "/data/app/.../lib/arm"
+  string apk_info = 61;         // e.g. "signature|/data/app/.../base.apk"
+  string native_lib_path = 62;
+  string app_signature = 63;
+  string app_source = 64;
+
+  // Flexible numeric metrics (for fields like your field_60..field_67 etc.)
+  // Use keys like "field_60", "field_61" or more meaningful keys if known.
+  map<string, uint64> metrics = 70;
+
+  // Flexible boolean flags (for fields that represent toggles/1-or-0)
+  map<string, bool> flags = 71;
+
+  // Raw encoded blob (use bytes because example contains non-printables)
+  bytes  encoded_blob = 80;     // corresponds to your encoded_field_89
+
+  // Encryption & storage
+  string encryption_key = 90;   // e.g. long base64 key
+  int64  total_storage_mb = 91; // e.g. 111107
+
+  // A couple of previously anonymous fields kept as typed values
+  bool   is_debuggable = 100;
+  bool   is_beta = 101;
+  bool   is_tester = 102;
+
+  // Preserve any additional arbitrary string fields
+  map<string, string> extras = 110;
+}
