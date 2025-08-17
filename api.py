@@ -5,9 +5,7 @@ from constants import (
     RELEASEVERSION,
     SUPPORTED_REGIONS,
 )
-from rich import print
 from models import AccessTokenResponse, FFGuestAccount
-import asyncio
 from generated.freefire import (
     LoginReq,
     LoginRes,
@@ -133,15 +131,4 @@ async def search_player_by_name(
         return PlayerAccountSearchRes.FromString(data)
 
 
-async def main():
-    async with aiohttp.ClientSession() as session:
-        login_info = await create_jwt_token(region="IND", session=session)
-        resp = await search_player_by_name("ajjubhai94", login_info=login_info, session=session)
-        print(resp)
-        
-        # uid = 2055725498
-        # resp = await get_account_info(session=session , uid=uid , login_info=login_info)
-        # print(resp)
-        # resp.
-if __name__ == "__main__":
-    asyncio.run(main())
+
